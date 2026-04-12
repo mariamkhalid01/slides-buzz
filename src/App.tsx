@@ -15,7 +15,9 @@ import StudentSession from "./pages/StudentSession";
 
 const queryClient = new QueryClient();
 
-const isConfigured = import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const isConfigured = 
+  import.meta.env.VITE_SUPABASE_URL && 
+  (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY);
 
 const App = () => {
   if (!isConfigured) {
@@ -24,14 +26,21 @@ const App = () => {
         <div className="max-w-md w-full bg-white shadow-lg rounded-lg p-8 text-center">
           <h1 className="text-2xl font-bold text-red-600 mb-4">Configuration Missing</h1>
           <p className="text-gray-600 mb-6">
-            Supabase environment variables are not set. Please add the following to your deployment environment:
+            Supabase environment variables are missing or misnamed. Please add the following to your deployment environment:
           </p>
-          <ul className="text-left bg-gray-100 p-4 rounded mb-6 font-mono text-sm space-y-2">
-            <li>VITE_SUPABASE_URL</li>
-            <li>VITE_SUPABASE_PUBLISHABLE_KEY</li>
-          </ul>
+          <div className="text-left bg-gray-100 p-4 rounded mb-6 font-mono text-sm space-y-4">
+            <div>
+              <div className="font-bold text-gray-700 mb-1">URL:</div>
+              <div className="text-blue-600">VITE_SUPABASE_URL</div>
+            </div>
+            <div>
+              <div className="font-bold text-gray-700 mb-1">API Key (Anon Key):</div>
+              <div className="text-blue-600">VITE_SUPABASE_PUBLISHABLE_KEY</div>
+              <div className="text-xs text-gray-500 mt-1 italic">or VITE_SUPABASE_ANON_KEY</div>
+            </div>
+          </div>
           <p className="text-sm text-gray-500">
-            Check your Vercel project settings or .env file for local development.
+            Check your Vercel project settings. Ensure you use the <b>VITE_</b> prefix.
           </p>
         </div>
       </div>

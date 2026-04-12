@@ -27,20 +27,21 @@ const SignIn = () => {
       if (error) throw error;
 
       if (signInData.user) {
-        // Sync profile
-        const metaRole = signInData.user.user_metadata?.role || "student";
-        await (supabase as any).from("profiles").upsert(
-          {
-            id: signInData.user.id,
-            full_name: signInData.user.user_metadata?.full_name || "",
-            role: metaRole,
-          },
-          { onConflict: "id" }
-        );
+        const { data: profile } = await (supabase as any)
+          .from("profiles")
+          .select("role")
+          .eq("id", signInData.user.id)
+          .maybeSingle();
+        
+        const role = profile?.role || signInData.user.user_metadata?.role || "student";
+        
+        toast.success("Welcome back!");
+        if (role === "instructor") {
+          navigate("/instructor/dashboard");
+        } else {
+          navigate("/student/dashboard");
+        }
       }
-
-      toast.success("Welcome back!");
-      navigate("/instructor/dashboard");
     } catch (error: any) {
       toast.error(error.message || "Authentication failed");
     } finally {

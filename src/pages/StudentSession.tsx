@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import Footer from "@/components/Footer";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Trophy, CheckCircle2, XCircle, Clock, Zap, Users, Home, ChevronLeft } from "lucide-react";
@@ -183,16 +184,14 @@ const StudentSession = () => {
     setSelectedOption(option);
     setSubmitted(true);
     const isCorrect = option === question.correct_option;
-    const points = isCorrect ? 100 + (timeLeft || 0) * 10 : 0;
 
-    // Save answer, but DON'T update student score yet
+    // Save answer, points will be calculated by instructor later
     await supabase.from("answers").insert({
       question_id: question.id,
       student_id: studentId,
       session_id: id,
       selected_option: option,
       is_correct: isCorrect,
-      points_earned: points,
     });
   };
 
@@ -207,7 +206,7 @@ const StudentSession = () => {
     const myRank = students.findIndex((s) => s.id === studentId);
     return (
       <div className="min-h-screen bg-background flex flex-col p-6">
-        <div className="max-w-md mx-auto w-full space-y-8 py-12">
+        <div className="max-w-md mx-auto w-full space-y-8 py-12 flex-1">
           <div className="text-center space-y-4">
             <Trophy className="w-16 h-16 text-amber-400 mx-auto animate-bounce" />
             <h1 className="text-4xl font-display font-bold text-foreground">Final Results</h1>
@@ -278,9 +277,7 @@ const StudentSession = () => {
             <Home className="w-5 h-5" /> Back to Home
           </Button>
         </div>
-        <footer className="text-center text-muted-foreground/30 text-xs font-mono tracking-widest pb-6">
-          &copy; {new Date().getFullYear()} MK.1
-        </footer>
+        <Footer className="pb-6" />
       </div>
     );
   }
@@ -356,6 +353,7 @@ const StudentSession = () => {
             Instructor is showing the leaderboard...
           </p>
         </div>
+        <Footer className="py-2" />
       </div>
     );
   }
@@ -365,7 +363,7 @@ const StudentSession = () => {
     const myRank = students.findIndex((s) => s.id === studentId);
     return (
       <div className="min-h-screen bg-background p-4 flex flex-col items-center">
-        <div className="w-full max-w-lg flex flex-col gap-4">
+        <div className="w-full max-w-lg flex flex-col gap-4 flex-1">
           <div className="flex items-center justify-between w-full px-2">
             <div className="text-xs font-mono font-bold text-muted-foreground bg-muted px-2 py-1 rounded uppercase">
               Score: {myScore}
@@ -527,6 +525,7 @@ const StudentSession = () => {
             </div>
           )}
         </div>
+        <Footer className="py-2" />
       </div>
     );
   }
@@ -577,9 +576,7 @@ const StudentSession = () => {
           </div>
         )}
       </div>
-      <footer className="py-4 text-center text-muted-foreground/30 text-xs font-mono tracking-widest">
-        &copy; {new Date().getFullYear()} MK.1
-      </footer>
+      <Footer className="py-4" />
     </div>
   );
 };

@@ -5,15 +5,27 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
-import Auth from "./pages/Auth";
 import InstructorDashboard from "./pages/InstructorDashboard";
 import StudentDashboard from "./pages/StudentDashboard";
 import InstructorUpload from "./pages/InstructorUpload";
 import InstructorSession from "./pages/InstructorSession";
 import StudentJoin from "./pages/StudentJoin";
 import StudentSession from "./pages/StudentSession";
+import SignIn from "./pages/Auth/SignIn";
+import SignUp from "./pages/Auth/SignUp";
+import InstructorSubjectDetails from "@/pages/InstructorSubjectDetails";
+import InstructorSessionInsights from "@/pages/InstructorSessionInsights";
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60 * 5, // 5 minutes
+      gcTime: 1000 * 60 * 30, // 30 minutes
+      refetchOnWindowFocus: false,
+      retry: 1,
+    },
+  },
+});
 
 const isConfigured = 
   import.meta.env.VITE_SUPABASE_URL && 
@@ -55,13 +67,17 @@ const App = () => {
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
-            <Route path="/auth" element={<Auth />} />
+            <Route path="/auth" element={<SignIn />} />
+            <Route path="/signup" element={<SignUp />} />
             <Route path="/instructor/dashboard" element={<InstructorDashboard />} />
+            <Route path="/instructor/subjects" element={<InstructorDashboard />} />
             <Route path="/student/dashboard" element={<StudentDashboard />} />
             <Route path="/instructor/upload" element={<InstructorUpload />} />
             <Route path="/instructor/session/:id" element={<InstructorSession />} />
             <Route path="/join" element={<StudentJoin />} />
             <Route path="/student/session/:id" element={<StudentSession />} />
+            <Route path="/instructor/subject/:id" element={<InstructorSubjectDetails />} />
+            <Route path="/instructor/session-insights/:id" element={<InstructorSessionInsights />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

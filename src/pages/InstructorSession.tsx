@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import Footer from "@/components/Footer";
 import {
   ChevronLeft,
   ChevronRight,
@@ -20,6 +21,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { supabase } from "@/services/supabase";
 import { renderPdfPage } from "@/services/pdf";
 import { buildVirtualSlides, findVirtualIndex } from "@/services/virtualSlides";
+import { calculateDynamicScores, Response } from "@/services/scoring";
 import { toast } from "sonner";
 import { QRCodeSVG } from "qrcode.react";
 import confetti from "canvas-confetti";
@@ -299,38 +301,61 @@ const InstructorSession = () => {
   const stopAnswers = () => updateSession({ question_state: "stopped", timer_end: null });
 
   const revealAnswer = async () => {
-    if (!session?.active_question_id) return;
+    if (!session?.active_question_id || !activeQuestion || !session.timer_end) return;
 
-    const toastId = toast.loading("Revealing and applying scores...");
+    const toastId = toast.loading("Calculating dynamic scores...");
 
     try {
-      // 1. Get correct answers for this question
-      const { data: correctAnswers } = await supabase
+      // 1. Get ALL answers for this question to calculate relative speed
+      const { data: allAnswers, error: fetchErr } = await supabase
         .from("answers")
-        .select("student_id, points_earned")
-        .eq("question_id", session.active_question_id)
-        .eq("is_correct", true);
+        .select("id, student_id, is_correct, submitted_at")
+        .eq("question_id", session.active_question_id);
 
-      if (correctAnswers && correctAnswers.length > 0) {
-        // 2. Map current students and update their score state
-        const updates = correctAnswers.map((ans) => {
-          const student = students.find((s) => s.id === ans.student_id);
+      if (fetchErr) throw fetchErr;
+
+      if (allAnswers && allAnswers.length > 0) {
+        // 2. Prepare data for scoring utility
+        // Start time was: timer_end - time_limit
+        const startTime = new Date(session.timer_end).getTime() - (activeQuestion.time_limit * 1000);
+        
+        const scoringData: Response[] = allAnswers.map(a => ({
+          userId: a.student_id,
+          isCorrect: a.is_correct,
+          responseTime: new Date(a.submitted_at).getTime() - startTime
+        }));
+
+        // 3. Calculate dynamic scores
+        const results = calculateDynamicScores(scoringData);
+
+        // 4. Update the answers table with the calculated points
+        const answerUpdates = results.map(res => {
+          const answer = allAnswers.find(a => a.student_id === res.userId);
+          return supabase
+            .from("answers")
+            .update({ points_earned: res.points })
+            .eq("id", answer!.id);
+        });
+        await Promise.all(answerUpdates);
+
+        // 5. Update students' total scores
+        const studentUpdates = results.filter(r => r.points > 0).map(res => {
+          const student = students.find(s => s.id === res.userId);
           const currentScore = student ? student.score : 0;
           return supabase
             .from("students")
-            .update({ score: currentScore + ans.points_earned })
-            .eq("id", ans.student_id);
+            .update({ score: currentScore + res.points })
+            .eq("id", res.userId);
         });
-
-        await Promise.all(updates);
+        await Promise.all(studentUpdates);
       }
 
-      // 3. Update session state to revealed
+      // 6. Update session state to revealed
       await updateSession({ question_state: "revealed" });
-      toast.success("Scores applied!", { id: toastId });
-    } catch (err) {
+      toast.success("Scores applied based on speed!", { id: toastId });
+    } catch (err: any) {
       console.error("Failed to apply scores:", err);
-      toast.error("Failed to apply scores. Please try again.", { id: toastId });
+      toast.error("Failed to apply scores: " + err.message, { id: toastId });
     }
   };
 
@@ -559,9 +584,7 @@ const InstructorSession = () => {
             ))}
           </div>
         </main>
-        <footer className="py-8 text-center text-muted-foreground/30 text-xs font-mono tracking-widest">
-          &copy; {new Date().getFullYear()} MK.1
-        </footer>
+        <Footer className="py-8" />
       </div>
     );
   }
@@ -890,9 +913,7 @@ const InstructorSession = () => {
           )}
         </div>
       </div>
-      <footer className="py-8 text-center text-muted-foreground/30 text-xs font-mono tracking-widest">
-        &copy; {new Date().getFullYear()} MK.1
-      </footer>
+      <Footer className="py-8" />
     </div>
   );
 };

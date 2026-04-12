@@ -14,8 +14,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
+import Footer from "@/components/Footer";
 import { supabase } from "@/services/supabase";
-import type { SavedSubject } from "./InstructorUpload";
 import { toast } from "sonner";
 
 const getInstructorToken = (): string => {
@@ -30,7 +30,7 @@ const getInstructorToken = (): string => {
 
 const Index = () => {
   const navigate = useNavigate();
-  const [savedSubjects, setSavedSubjects] = useState<SavedSubject[]>([]);
+  const [savedSubjects, setSavedSubjects] = useState<any[]>([]);
   const [user, setUser] = useState<any>(null);
   const [role, setRole] = useState<string | null>(null);
 
@@ -307,9 +307,7 @@ const Index = () => {
         <span>Tailored Sessions</span>
       </motion.div>
 
-      <footer className="absolute bottom-6 text-muted-foreground/50 text-xs font-mono tracking-widest">
-        &copy; {new Date().getFullYear()} MK.1
-      </footer>
+      <Footer className="border-t border-border/40 bg-card/30 backdrop-blur-sm" />
     </div>
   );
 };

@@ -15,26 +15,50 @@ import StudentSession from "./pages/StudentSession";
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/auth" element={<Auth />} />
-          <Route path="/instructor/dashboard" element={<InstructorDashboard />} />
-          <Route path="/student/dashboard" element={<StudentDashboard />} />
-          <Route path="/instructor/upload" element={<InstructorUpload />} />
-          <Route path="/instructor/session/:id" element={<InstructorSession />} />
-          <Route path="/join" element={<StudentJoin />} />
-          <Route path="/student/session/:id" element={<StudentSession />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+const isConfigured = import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+
+const App = () => {
+  if (!isConfigured) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
+        <div className="max-w-md w-full bg-white shadow-lg rounded-lg p-8 text-center">
+          <h1 className="text-2xl font-bold text-red-600 mb-4">Configuration Missing</h1>
+          <p className="text-gray-600 mb-6">
+            Supabase environment variables are not set. Please add the following to your deployment environment:
+          </p>
+          <ul className="text-left bg-gray-100 p-4 rounded mb-6 font-mono text-sm space-y-2">
+            <li>VITE_SUPABASE_URL</li>
+            <li>VITE_SUPABASE_PUBLISHABLE_KEY</li>
+          </ul>
+          <p className="text-sm text-gray-500">
+            Check your Vercel project settings or .env file for local development.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/auth" element={<Auth />} />
+            <Route path="/instructor/dashboard" element={<InstructorDashboard />} />
+            <Route path="/student/dashboard" element={<StudentDashboard />} />
+            <Route path="/instructor/upload" element={<InstructorUpload />} />
+            <Route path="/instructor/session/:id" element={<InstructorSession />} />
+            <Route path="/join" element={<StudentJoin />} />
+            <Route path="/student/session/:id" element={<StudentSession />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+};
 
 export default App;

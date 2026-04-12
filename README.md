@@ -23,23 +23,6 @@ Built with **TypeScript**, **React**, and **Supabase (PostgreSQL)**, SlidesBuzz 
 - 📊 **Tailored Sessions**: Pre-plan sessions or create them on the fly.
 
 ---
-
-## 🖼️ Visual Proof
-
-### 📊 Instructor Dashboard
-A centralized hub for managing sessions, subjects, and analytics.
-![Dashboard Assets](./public/assets/images/dashboard.png)
-
-### 📱 Student Experience
-Optimized for mobile with instant response and live status updates.
-![Student View Assets](./public/assets/images/student.png)
-
-### 🏆 Gamified Competition
-Keep students engaged with vibrant, real-time leaderboards.
-![Leaderboard Assets](./public/assets/images/leaderboard.png)
-
----
-
 ## 🛠️ Tech Stack
 
 - **Frontend**: [React](https://reactjs.org/) + [Vite](https://vitejs.dev/)

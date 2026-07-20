@@ -108,7 +108,7 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-background p-6 overflow-hidden relative">
+    <div className="min-h-screen flex flex-col bg-background p-6 overflow-hidden relative">
       {/* Decorative blobs */}
       <div className="absolute top-[-10%] left-[-5%] w-72 h-72 rounded-full bg-primary/10 blur-3xl animate-pulse" />
       <div className="absolute bottom-[-10%] right-[-5%] w-96 h-96 rounded-full bg-secondary/10 blur-3xl animate-pulse delay-700" />
@@ -142,172 +142,170 @@ const Index = () => {
         )}
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="text-center relative z-10 max-w-2xl w-full"
-      >
-        <div className="flex items-center justify-center gap-3 mb-6">
-          <div className="p-3 rounded-2xl bg-primary/10">
-            <Zap className="w-8 h-8 text-primary" />
+      <main className="relative z-10 flex flex-1 flex-col items-center justify-center">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-2xl w-full"
+        >
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <div className="p-3 rounded-2xl bg-primary/10">
+              <Zap className="w-8 h-8 text-primary" />
+            </div>
+            <h1 className="text-5xl md:text-6xl font-bold font-display text-foreground tracking-tight">
+              Slide<span className="text-primary">Buzz</span>
+            </h1>
           </div>
-          <h1 className="text-5xl md:text-6xl font-bold font-display text-foreground tracking-tight">
-            Slide<span className="text-primary">Buzz</span>
-          </h1>
-        </div>
 
-        <p className="text-lg md:text-xl text-muted-foreground mb-12 max-w-lg mx-auto">
-          Interactive slides, live questions, real-time leaderboards. Make every class
-          unforgettable.
-        </p>
+          <p className="text-lg md:text-xl text-muted-foreground mb-12 max-w-lg mx-auto">
+            Interactive slides, live questions, real-time leaderboards. Make every class
+            unforgettable.
+          </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto">
-          {/* ── Not logged in ── */}
-          {!user && (
-            <>
-              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-                <Button
-                  onClick={() => navigate("/auth")}
-                  size="lg"
-                  className="w-full h-20 text-lg gap-3 rounded-2xl bg-primary hover:bg-primary/90 shadow-lg shadow-primary/25"
-                >
-                  <Presentation className="w-6 h-6" />
-                  I'm an Instructor
-                </Button>
-              </motion.div>
-              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-                <Button
-                  onClick={() => navigate("/join")}
-                  size="lg"
-                  variant="secondary"
-                  className="w-full h-20 text-lg gap-3 rounded-2xl shadow-lg shadow-secondary/25"
-                >
-                  <Users className="w-6 h-6" />
-                  I'm a Student
-                </Button>
-              </motion.div>
-            </>
-          )}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto">
+            {!user && (
+              <>
+                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+                  <Button
+                    onClick={() => navigate("/auth")}
+                    size="lg"
+                    className="w-full h-20 text-lg gap-3 rounded-2xl bg-primary hover:bg-primary/90 shadow-lg shadow-primary/25"
+                  >
+                    <Presentation className="w-6 h-6" />
+                    I'm an Instructor
+                  </Button>
+                </motion.div>
+                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+                  <Button
+                    onClick={() => navigate("/join")}
+                    size="lg"
+                    variant="secondary"
+                    className="w-full h-20 text-lg gap-3 rounded-2xl shadow-lg shadow-secondary/25"
+                  >
+                    <Users className="w-6 h-6" />
+                    I'm a Student
+                  </Button>
+                </motion.div>
+              </>
+            )}
 
-          {/* ── Logged in as Instructor ── */}
-          {user && role === "instructor" && (
-            <>
-              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-                <Button
-                  onClick={() => navigate("/instructor/dashboard")}
-                  size="lg"
-                  className="w-full h-20 text-lg gap-3 rounded-2xl bg-primary hover:bg-primary/90 shadow-lg shadow-primary/25"
-                >
-                  <LayoutDashboard className="w-6 h-6" />
-                  Dashboard
-                </Button>
-              </motion.div>
-              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-                <Button
-                  onClick={() => navigate("/instructor/upload")}
-                  size="lg"
-                  variant="secondary"
-                  className="w-full h-20 text-lg gap-3 rounded-2xl shadow-lg shadow-secondary/25"
-                >
-                  <Plus className="w-6 h-6" />
-                  Create Session
-                </Button>
-              </motion.div>
-            </>
-          )}
+            {user && role === "instructor" && (
+              <>
+                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+                  <Button
+                    onClick={() => navigate("/instructor/dashboard")}
+                    size="lg"
+                    className="w-full h-20 text-lg gap-3 rounded-2xl bg-primary hover:bg-primary/90 shadow-lg shadow-primary/25"
+                  >
+                    <LayoutDashboard className="w-6 h-6" />
+                    Dashboard
+                  </Button>
+                </motion.div>
+                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+                  <Button
+                    onClick={() => navigate("/instructor/upload")}
+                    size="lg"
+                    variant="secondary"
+                    className="w-full h-20 text-lg gap-3 rounded-2xl shadow-lg shadow-secondary/25"
+                  >
+                    <Plus className="w-6 h-6" />
+                    Create Session
+                  </Button>
+                </motion.div>
+              </>
+            )}
 
-          {/* ── Logged in as Student ── */}
-          {user && role === "student" && (
-            <>
-              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-                <Button
-                  onClick={() => navigate("/student/dashboard")}
-                  size="lg"
-                  className="w-full h-20 text-lg gap-3 rounded-2xl bg-primary hover:bg-primary/90 shadow-lg shadow-primary/25"
-                >
-                  <LayoutDashboard className="w-6 h-6" />
-                  Dashboard
-                </Button>
-              </motion.div>
-              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-                <Button
-                  onClick={() => navigate("/join")}
-                  size="lg"
-                  variant="secondary"
-                  className="w-full h-20 text-lg gap-3 rounded-2xl shadow-lg shadow-secondary/25"
-                >
-                  <Users className="w-6 h-6" />
-                  Join Session
-                </Button>
-              </motion.div>
-            </>
-          )}
-        </div>
+            {user && role === "student" && (
+              <>
+                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+                  <Button
+                    onClick={() => navigate("/student/dashboard")}
+                    size="lg"
+                    className="w-full h-20 text-lg gap-3 rounded-2xl bg-primary hover:bg-primary/90 shadow-lg shadow-primary/25"
+                  >
+                    <LayoutDashboard className="w-6 h-6" />
+                    Dashboard
+                  </Button>
+                </motion.div>
+                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+                  <Button
+                    onClick={() => navigate("/join")}
+                    size="lg"
+                    variant="secondary"
+                    className="w-full h-20 text-lg gap-3 rounded-2xl shadow-lg shadow-secondary/25"
+                  >
+                    <Users className="w-6 h-6" />
+                    Join Session
+                  </Button>
+                </motion.div>
+              </>
+            )}
+          </div>
 
-        {/* Saved Subjects */}
-        {savedSubjects.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="mt-10 w-full"
-          >
-            <div className="flex items-center gap-2 mb-3 px-1 border-b border-border/50 pb-2">
-              <BookOpen className="w-4 h-4 text-muted-foreground" />
-              <p className="text-sm font-semibold text-muted-foreground uppercase tracking-widest text-left">
-                Your Recent Sessions
-              </p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {savedSubjects.slice(0, 6).map((s) => (
-                <motion.button
-                  key={s.code}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => navigate(user ? "/instructor/dashboard" : "/instructor/upload")}
-                  className="flex items-center gap-3 p-3 bg-card border border-border rounded-xl text-left hover:border-primary/40 hover:bg-primary/5 transition-all group shadow-sm"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                    <span className="text-xs font-black font-mono text-primary">
-                      {s.code.slice(0, 3)}
-                    </span>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-sm truncate group-hover:text-primary transition-colors">
-                      {s.title}
-                    </p>
-                    <div className="flex items-center gap-1 text-[11px] text-muted-foreground mt-0.5">
-                      <Clock className="w-3 h-3" />
-                      <span>{formatDate(s.last_used)}</span>
-                      <span>·</span>
-                      <span className="font-mono font-bold tracking-tighter">{s.code}</span>
+          {savedSubjects.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              className="mt-10 w-full"
+            >
+              <div className="flex items-center gap-2 mb-3 px-1 border-b border-border/50 pb-2">
+                <BookOpen className="w-4 h-4 text-muted-foreground" />
+                <p className="text-sm font-semibold text-muted-foreground uppercase tracking-widest text-left">
+                  Your Recent Sessions
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {savedSubjects.slice(0, 6).map((s) => (
+                  <motion.button
+                    key={s.code}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => navigate(user ? "/instructor/dashboard" : "/instructor/upload")}
+                    className="flex items-center gap-3 p-3 bg-card border border-border rounded-xl text-left hover:border-primary/40 hover:bg-primary/5 transition-all group shadow-sm"
+                  >
+                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                      <span className="text-xs font-black font-mono text-primary">
+                        {s.code.slice(0, 3)}
+                      </span>
                     </div>
-                  </div>
-                </motion.button>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </motion.div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold text-sm truncate group-hover:text-primary transition-colors">
+                        {s.title}
+                      </p>
+                      <div className="flex items-center gap-1 text-[11px] text-muted-foreground mt-0.5">
+                        <Clock className="w-3 h-3" />
+                        <span>{formatDate(s.last_used)}</span>
+                        <span>·</span>
+                        <span className="font-mono font-bold tracking-tighter">{s.code}</span>
+                      </div>
+                    </div>
+                  </motion.button>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.8 }}
-        className="mt-16 flex items-center gap-6 text-muted-foreground text-sm relative z-10"
-      >
-        <div className="flex items-center gap-2">
-          <GraduationCap className="w-4 h-4" />
-          <span>Live sync</span>
-        </div>
-        <span>•</span>
-        <span>Gamified scoring</span>
-        <span>•</span>
-        <span>Tailored Sessions</span>
-      </motion.div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.8 }}
+          className="mt-16 flex items-center gap-6 text-muted-foreground text-sm"
+        >
+          <div className="flex items-center gap-2">
+            <GraduationCap className="w-4 h-4" />
+            <span>Live sync</span>
+          </div>
+          <span>•</span>
+          <span>Gamified scoring</span>
+          <span>•</span>
+          <span>Tailored Sessions</span>
+        </motion.div>
+      </main>
 
-      <Footer className="border-t border-border/40 bg-card/30 backdrop-blur-sm" />
+      <Footer className="relative z-10 mt-8 border-t border-border/40 bg-card/30 backdrop-blur-sm" />
     </div>
   );
 };

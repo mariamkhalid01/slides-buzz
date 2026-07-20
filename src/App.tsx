@@ -2,7 +2,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import InstructorDashboard from "./pages/InstructorDashboard";
@@ -30,6 +31,218 @@ const queryClient = new QueryClient({
 const isConfigured = 
   import.meta.env.VITE_SUPABASE_URL && 
   (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY);
+
+const pageTransition = {
+  initial: { opacity: 0, y: 12, scale: 0.992 },
+  animate: { opacity: 1, y: 0, scale: 1 },
+  exit: { opacity: 0, y: -8, scale: 0.992 },
+};
+
+const AnimatedRoutes = () => {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <Routes location={location} key={location.pathname}>
+        <Route
+          path="/"
+          element={
+            <motion.div
+              className="min-h-screen"
+              variants={pageTransition}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={{ duration: 0.28, ease: "easeOut" }}
+            >
+              <Index />
+            </motion.div>
+          }
+        />
+        <Route
+          path="/auth"
+          element={
+            <motion.div
+              className="min-h-screen"
+              variants={pageTransition}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={{ duration: 0.28, ease: "easeOut" }}
+            >
+              <SignIn />
+            </motion.div>
+          }
+        />
+        <Route
+          path="/signup"
+          element={
+            <motion.div
+              className="min-h-screen"
+              variants={pageTransition}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={{ duration: 0.28, ease: "easeOut" }}
+            >
+              <SignUp />
+            </motion.div>
+          }
+        />
+        <Route
+          path="/instructor/dashboard"
+          element={
+            <motion.div
+              className="min-h-screen"
+              variants={pageTransition}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={{ duration: 0.28, ease: "easeOut" }}
+            >
+              <InstructorDashboard />
+            </motion.div>
+          }
+        />
+        <Route
+          path="/instructor/subjects"
+          element={
+            <motion.div
+              className="min-h-screen"
+              variants={pageTransition}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={{ duration: 0.28, ease: "easeOut" }}
+            >
+              <InstructorDashboard />
+            </motion.div>
+          }
+        />
+        <Route
+          path="/student/dashboard"
+          element={
+            <motion.div
+              className="min-h-screen"
+              variants={pageTransition}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={{ duration: 0.28, ease: "easeOut" }}
+            >
+              <StudentDashboard />
+            </motion.div>
+          }
+        />
+        <Route
+          path="/instructor/upload"
+          element={
+            <motion.div
+              className="min-h-screen"
+              variants={pageTransition}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={{ duration: 0.28, ease: "easeOut" }}
+            >
+              <InstructorUpload />
+            </motion.div>
+          }
+        />
+        <Route
+          path="/instructor/session/:id"
+          element={
+            <motion.div
+              className="min-h-screen"
+              variants={pageTransition}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={{ duration: 0.28, ease: "easeOut" }}
+            >
+              <InstructorSession />
+            </motion.div>
+          }
+        />
+        <Route
+          path="/join"
+          element={
+            <motion.div
+              className="min-h-screen"
+              variants={pageTransition}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={{ duration: 0.28, ease: "easeOut" }}
+            >
+              <StudentJoin />
+            </motion.div>
+          }
+        />
+        <Route
+          path="/student/session/:id"
+          element={
+            <motion.div
+              className="min-h-screen"
+              variants={pageTransition}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={{ duration: 0.28, ease: "easeOut" }}
+            >
+              <StudentSession />
+            </motion.div>
+          }
+        />
+        <Route
+          path="/instructor/subject/:id"
+          element={
+            <motion.div
+              className="min-h-screen"
+              variants={pageTransition}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={{ duration: 0.28, ease: "easeOut" }}
+            >
+              <InstructorSubjectDetails />
+            </motion.div>
+          }
+        />
+        <Route
+          path="/instructor/session-insights/:id"
+          element={
+            <motion.div
+              className="min-h-screen"
+              variants={pageTransition}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={{ duration: 0.28, ease: "easeOut" }}
+            >
+              <InstructorSessionInsights />
+            </motion.div>
+          }
+        />
+        <Route
+          path="*"
+          element={
+            <motion.div
+              className="min-h-screen"
+              variants={pageTransition}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={{ duration: 0.28, ease: "easeOut" }}
+            >
+              <NotFound />
+            </motion.div>
+          }
+        />
+      </Routes>
+    </AnimatePresence>
+  );
+};
 
 const App = () => {
   if (!isConfigured) {
@@ -65,21 +278,7 @@ const App = () => {
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/auth" element={<SignIn />} />
-            <Route path="/signup" element={<SignUp />} />
-            <Route path="/instructor/dashboard" element={<InstructorDashboard />} />
-            <Route path="/instructor/subjects" element={<InstructorDashboard />} />
-            <Route path="/student/dashboard" element={<StudentDashboard />} />
-            <Route path="/instructor/upload" element={<InstructorUpload />} />
-            <Route path="/instructor/session/:id" element={<InstructorSession />} />
-            <Route path="/join" element={<StudentJoin />} />
-            <Route path="/student/session/:id" element={<StudentSession />} />
-            <Route path="/instructor/subject/:id" element={<InstructorSubjectDetails />} />
-            <Route path="/instructor/session-insights/:id" element={<InstructorSessionInsights />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <AnimatedRoutes />
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>

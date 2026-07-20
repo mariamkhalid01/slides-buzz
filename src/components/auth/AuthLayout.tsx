@@ -57,16 +57,16 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
             </motion.p>
           </div>
 
-          <div className="flex items-center gap-8">
-             <div className="flex -space-x-3">
-                {[1,2,3,4].map(i => (
-                  <div key={i} className="w-10 h-10 rounded-full border-2 border-background bg-muted overflow-hidden">
-                    <img src={`https://i.pravatar.cc/100?img=${i+10}`} alt="User" />
+          <div className="flex items-center gap-4">
+             <div className="flex -space-x-2">
+                {[1,2,3].map(i => (
+                  <div key={i} className="w-8 h-8 rounded-full border-2 border-background bg-primary/20 flex items-center justify-center text-[10px] font-bold text-primary">
+                    {String.fromCharCode(64 + i)}
                   </div>
                 ))}
              </div>
              <p className="text-sm text-muted-foreground font-medium">
-               Joined by <span className="text-foreground font-bold">2,000+</span> instructors worldwide
+               Joined by <span className="text-foreground font-bold">2,000+</span> instructors
              </p>
           </div>
         </div>

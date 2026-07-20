@@ -1,36 +1,26 @@
-# 🚀 SlidesBuzz
+# SlideBuzz
 
-**Interactive Classroom Engagement Platform**  
-*Turning static presentations into real-time interactive experiences.*
+Turn static slides into live, interactive lectures — real-time quizzes, leaderboards, and instant engagement, no extra app needed for students.
 
----
+🔗 **Live demo:** https://slidesbuzz.vercel.app/
 
-## 📖 Overview
+## What it does
 
-SlidesBuzz is a powerful, real-time engagement platform designed for instructors and students. It allows instructors to upload PDF slides, add interactive questions, and track student comprehension through live leaderboards and instant feedback. 
+Instructors insert quiz questions directly into their slides. 
+Students join instantly via a code or QR scan and answer in real time, while a live leaderboard keeps the room engaged.
 
-Built with **TypeScript**, **React**, and **Supabase (PostgreSQL)**, SlidesBuzz provides a seamless, high-performance classroom tool that works across all devices.
+## Features
 
----
+- Slide-based question insertion with timed quizzes
+- Join via code or QR — no account needed for students
+- Real-time leaderboard
+- Role-based access (Instructor / Student)
+- CSV export of results
+- Mobile-friendly
 
-## ✨ Key Features
+## Tech Stack
 
-- 📄 **PDF Slide Sync**: Upload and present PDFs directly. Students see what you see.
-- ❓ **Real-time Questions**: Insert multiple-choice questions on any slide.
-- 🏆 **Live Leaderboard**: Energize the classroom with gamified competition.
-- 📱 **QR & Code Access**: Instant join for students—no app install required.
-- 🔐 **Role-Based Auth**: Secure Dashboards for Instructors and tailored views for Students.
-- 📊 **Tailored Sessions**: Pre-plan sessions or create them on the fly.
-
----
-## 🛠️ Tech Stack
-
-- **Frontend**: [React](https://reactjs.org/) + [Vite](https://vitejs.dev/)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Database/Backend**: [Supabase](https://supabase.com/) (PostgreSQL + Realtime)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/) + [Shadcn UI](https://ui.shadcn.com/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **PDF Handling**: [PDF.js](https://mozilla.github.io/pdf.js/)
+TypeScript · React · PostgreSQL
 
 ---
 
@@ -69,18 +59,13 @@ npm run dev
 
 ---
 
-## 📄 License
-
-This project is licensed under the **MIT License** - see the [LICENSE](./LICENSE) file for details.
-
----
-
 ## 🧠 Why SlidesBuzz?
 
 SlidesBuzz was created to solve the "engagement gap" in digital learning. Unlike standard presentation tools, it puts the student in the center of the experience, providing immediate feedback loops that help instructors adapt their teaching in real-time.
 
 ---
 
-### 👨‍💻 Author
-**Mariam Khalid**  
-[GitHub](https://github.com/mariamkhalid01) | [LinkedIn](https://linkedin.com)
+
+## Author
+
+[Mariam Khalid](https://github.com/mariamkhalid01) — [Portfolio](https://mariamkhalid-portfolio.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/mariam-khalid-a0015a21a)

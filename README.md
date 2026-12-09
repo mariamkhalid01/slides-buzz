@@ -1,4 +1,8 @@
-# SlideBuzz
+<img src="assets/readme-studio.svg" width="100%" alt="SlidesBuzz — project banner" />
+
+# SlidesBuzz
+
+[Live demo](https://slidesbuzz.vercel.app/) · [Features](#features)
 
 Turn static slides into live, interactive lectures — real-time quizzes, leaderboards, and instant engagement, no extra app needed for students.
 
@@ -24,7 +28,7 @@ TypeScript · React · PostgreSQL
 
 ---
 
-## ⚙️ Setup & Installation
+## Setup & Installation
 
 ### 1. Clone the repository
 ```bash
@@ -59,7 +63,7 @@ npm run dev
 
 ---
 
-## 🧠 Why SlidesBuzz?
+## Why SlidesBuzz?
 
 SlidesBuzz was created to solve the "engagement gap" in digital learning. Unlike standard presentation tools, it puts the student in the center of the experience, providing immediate feedback loops that help instructors adapt their teaching in real-time.
 
@@ -69,3 +73,7 @@ SlidesBuzz was created to solve the "engagement gap" in digital learning. Unlike
 ## Author
 
 [Mariam Khalid](https://github.com/mariamkhalid01) — [Portfolio](https://mariamkhalid-portfolio.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/mariam-khalid-a0015a21a)
+
+---
+
+Part of [Mariam Khalid's project studio](https://github.com/mariamkhalid01).
